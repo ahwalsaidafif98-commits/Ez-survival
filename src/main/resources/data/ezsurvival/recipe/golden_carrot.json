@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:gold_nugget"
-    }
+    "minecraft:carrot",
+    "minecraft:gold_nugget"
   ],
   "result": {
     "id": "minecraft:golden_carrot",

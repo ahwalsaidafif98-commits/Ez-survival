@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ezsurvival",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "ez Survival",
   "description": "Survival jadi gampang: resep mudah, /emerald, ESP ore, dan trade dengan piglin.",
   "icon": "assets/ezsurvival/icon.png",
@@ -18,8 +18,8 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "1.21.1",
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
     "java": ">=21",
     "fabric-api": "*"
   },

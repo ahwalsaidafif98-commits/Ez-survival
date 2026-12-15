@@ -1,5 +1,5 @@
 ```
-ez Survival 1.0.0 - Minecraft Java 1.21.1 (Fabric)
+ez Survival 1.1.0 - Minecraft Java 1.21.11 (Fabric)
 
 FITUR
 - Golden Apple        : 1 apel + 8 biji emas (nugget) mengelilinginya
@@ -16,12 +16,12 @@ FITUR
                         Piglin tetap menyerang kalau kamu tidak pakai armor emas.
 
 YANG PERLU DIPASANG
-Fabric Loader, Fabric API, dan Mod Menu (untuk layar pengaturan), semua versi 1.21.1.
+Fabric Loader, Fabric API, dan Mod Menu (untuk layar pengaturan), semua versi 1.21.11.
 
 CARA MENDAPATKAN FILE .JAR
 Buka tab Actions, pilih build terbaru yang centang hijau, unduh "ez-survival-jar",
-ekstrak, lalu pakai ez-survival-1.0.0.jar (bukan yang berakhiran -sources).
-Atau di komputer sendiri: JDK 21 + Gradle 8.11, jalankan "gradle build".
+ekstrak, lalu pakai ez-survival-1.1.0.jar (bukan yang berakhiran -sources).
+Atau di komputer sendiri: JDK 21 + Gradle 9.2, jalankan "gradle build".
 
 Server multiplayer: ESP ore biasanya dianggap cheat. Pakai di dunia sendiri
 atau server yang mengizinkan.

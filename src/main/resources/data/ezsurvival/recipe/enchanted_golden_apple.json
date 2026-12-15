@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:gold_ingot"
-    },
-    "A": {
-      "item": "minecraft:apple"
-    }
+    "#": "minecraft:gold_ingot",
+    "A": "minecraft:apple"
   },
   "result": {
     "id": "minecraft:enchanted_golden_apple",

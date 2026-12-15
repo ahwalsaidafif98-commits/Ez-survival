@@ -5,9 +5,7 @@
     "# #"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:netherite_ingot"
-    }
+    "#": "minecraft:netherite_ingot"
   },
   "result": {
     "id": "minecraft:netherite_helmet",

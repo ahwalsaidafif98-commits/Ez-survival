@@ -36,7 +36,7 @@ public class EzSurvival implements ModInitializer {
                 return ActionResult.PASS;
             }
             if (player instanceof ServerPlayerEntity serverPlayer) PiglinTrades.open(serverPlayer);
-            return ActionResult.success(world.isClient);
+            return ActionResult.SUCCESS;
         });
     }
 

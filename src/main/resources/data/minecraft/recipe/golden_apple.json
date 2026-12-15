@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:gold_nugget"
-    },
-    "A": {
-      "item": "minecraft:apple"
-    }
+    "#": "minecraft:gold_nugget",
+    "A": "minecraft:apple"
   },
   "result": {
     "id": "minecraft:golden_apple",

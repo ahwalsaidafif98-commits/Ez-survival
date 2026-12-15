@@ -1,18 +1,14 @@
 package com.ezsurvival;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.render.*;
-import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.chunk.WorldChunk;
-import org.joml.Matrix4f;
+import net.minecraft.world.debug.gizmo.GizmoDrawing;
+import net.minecraft.client.render.DrawStyle;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -45,8 +41,23 @@ public class OreEsp {
             timer = 0;
             return;
         }
-        if (timer-- > 0) return;
-        timer = 20; // pindai ulang tiap 1 detik
+        if (timer-- <= 0) {
+            timer = 20; // pindai ulang tiap 1 detik
+            scan(client);
+        }
+        draw(client);
+    }
+
+    /** Kotak digambar ulang tiap tick; ignoreOcclusion membuatnya terlihat tembus blok. */
+    private static void draw(MinecraftClient client) {
+        try (var scope = client.newGizmoScope()) {
+            for (Found f : found) {
+                GizmoDrawing.box(f.pos(), DrawStyle.stroked(f.color())).ignoreOcclusion();
+            }
+        }
+    }
+
+    private static void scan(MinecraftClient client) {
 
         BlockPos center = client.player.getBlockPos();
         int r = Math.max(8, Math.min(64, Config.INSTANCE.radius));
@@ -72,38 +83,5 @@ public class OreEsp {
         }
         result.sort(Comparator.comparingDouble(f -> f.pos().getSquaredDistance(center)));
         found = result.size() > 2000 ? new ArrayList<>(result.subList(0, 2000)) : result;
-    }
-
-    public static void render(WorldRenderContext context) {
-        MatrixStack matrices = context.matrixStack();
-        if (!Config.INSTANCE.esp || found.isEmpty() || matrices == null) return;
-
-        Vec3d cam = context.camera().getPos();
-        Matrix4f m = matrices.peek().getPositionMatrix();
-        BufferBuilder buf = Tessellator.getInstance().begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-        for (Found f : found) {
-            float x = (float) (f.pos().getX() - cam.x);
-            float y = (float) (f.pos().getY() - cam.y);
-            float z = (float) (f.pos().getZ() - cam.z);
-            for (int a = 0; a <= 1; a++) {
-                for (int b = 0; b <= 1; b++) {
-                    line(buf, m, x, y + a, z + b, x + 1, y + a, z + b, f.color());
-                    line(buf, m, x + a, y, z + b, x + a, y + 1, z + b, f.color());
-                    line(buf, m, x + a, y + b, z, x + a, y + b, z + 1, f.color());
-                }
-            }
-        }
-        BuiltBuffer built = buf.endNullable();
-        if (built == null) return;
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        RenderSystem.disableDepthTest(); // supaya terlihat tembus blok
-        BufferRenderer.drawWithGlobalProgram(built);
-        RenderSystem.enableDepthTest();
-    }
-
-    private static void line(BufferBuilder buf, Matrix4f m, float x1, float y1, float z1,
-                             float x2, float y2, float z2, int color) {
-        buf.vertex(m, x1, y1, z1).color(color);
-        buf.vertex(m, x2, y2, z2).color(color);
     }
 }
