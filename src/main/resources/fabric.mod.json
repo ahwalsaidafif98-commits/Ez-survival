@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "ezsurvival",
+  "version": "1.0.0",
+  "name": "ez Survival",
+  "description": "Survival jadi gampang: resep mudah, /emerald, ESP ore, dan trade dengan piglin.",
+  "icon": "assets/ezsurvival/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ezsurvival.EzSurvival"
+    ],
+    "client": [
+      "com.ezsurvival.EzSurvivalClient"
+    ],
+    "modmenu": [
+      "com.ezsurvival.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
